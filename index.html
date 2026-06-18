@@ -11,197 +11,130 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --night-0:#0A0E1A;
-    --night-1:#10162a;
-    --ink:#ECEAF2;
-    --muted:#8b93ad;
-    --line:rgba(255,255,255,.10);
-    --card:rgba(255,255,255,.035);
-    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --night-0:#0A0E1A; --night-1:#10162a;
+    --ink:#ECEAF2; --muted:#8b93ad;
+    --line:rgba(255,255,255,.10); --card:rgba(255,255,255,.035);
+    --accent:#AEB7CC; --glow:#DCE2EE;
+    --serif:"Fraunces",Georgia,serif;
     --sans:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     --sky:radial-gradient(120% 90% at 50% -10%, #16203a 0%, var(--night-0) 60%);
   }
-
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
-  body{
-    font-family:var(--sans);
-    color:var(--ink);
-    background:var(--night-0);
-    min-height:100dvh;
-    overflow-y:auto;
-    -webkit-tap-highlight-color:transparent;
-    text-rendering:optimizeLegibility;
-  }
+  body{font-family:var(--sans);color:var(--ink);background:var(--night-0);min-height:100dvh;overflow-y:auto;-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
 
-  /* Atmósfera: el fondo que cambia con la elección — la firma de la pieza */
-  .atmosphere{
-    position:fixed; inset:0; z-index:-1;
-    background:var(--sky);
-    transition:background 1.1s ease;
-  }
-  .atmosphere::after{ /* estrellas tenues */
-    content:""; position:absolute; inset:0; opacity:.5;
-    background-image:radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.20), transparent),
-                     radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,.14), transparent),
-                     radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,.18), transparent),
-                     radial-gradient(1px 1px at 35% 75%, rgba(255,255,255,.12), transparent),
-                     radial-gradient(1px 1px at 55% 50%, rgba(255,255,255,.10), transparent);
-  }
+  .atmosphere{position:fixed;inset:0;z-index:-1;background:var(--sky);transition:background 1.1s ease}
+  .atmosphere::after{content:"";position:absolute;inset:0;opacity:.5;
+    background-image:radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.20),transparent),
+                     radial-gradient(1px 1px at 70% 20%,rgba(255,255,255,.14),transparent),
+                     radial-gradient(1px 1px at 85% 60%,rgba(255,255,255,.18),transparent),
+                     radial-gradient(1px 1px at 35% 75%,rgba(255,255,255,.12),transparent),
+                     radial-gradient(1px 1px at 55% 50%,rgba(255,255,255,.10),transparent)}
 
-  .stage{
-    min-height:100dvh;
-    display:flex; flex-direction:column; justify-content:center;
-    gap:1.7rem;
-    width:min(480px,100%);
-    margin-inline:auto;
-    padding:max(2rem,env(safe-area-inset-top)) 1.25rem max(2rem,env(safe-area-inset-bottom));
-  }
+  .stage{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:1.6rem;
+    width:min(480px,100%);margin-inline:auto;
+    padding:max(2rem,env(safe-area-inset-top)) 1.25rem max(2rem,env(safe-area-inset-bottom))}
 
-  .eyebrow{
-    font-size:.72rem; letter-spacing:.32em; text-transform:uppercase;
-    color:var(--muted); font-weight:500; text-align:center;
-  }
-  .today{ text-align:center; color:var(--muted); font-size:.82rem; margin-top:.35rem; }
+  .eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:center}
+  .today{text-align:center;color:var(--muted);font-size:.82rem;margin-top:.35rem}
 
-  .ask h1{
-    font-family:var(--serif); font-weight:400;
-    font-size:clamp(2.1rem,9vw,3.1rem); line-height:1.02;
-    letter-spacing:-.01em; text-align:center;
-    margin-top:1.4rem;
-  }
-  .ask p{
-    text-align:center; color:var(--muted);
-    font-size:clamp(.95rem,3.8vw,1.05rem); line-height:1.5;
-    max-width:24ch; margin:.9rem auto 0;
-  }
-  .ask p em{ font-family:var(--serif); font-style:italic; color:var(--ink); }
+  .ask h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,9vw,3.1rem);line-height:1.02;letter-spacing:-.01em;text-align:center;margin-top:1.4rem}
+  .ask p{text-align:center;color:var(--muted);font-size:clamp(.95rem,3.8vw,1.05rem);line-height:1.5;max-width:24ch;margin:.9rem auto 0}
+  .ask p em{font-family:var(--serif);font-style:italic;color:var(--ink)}
 
-  /* Rejilla de climas 2x2 — tamaño para el pulgar */
-  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:.85rem; }
-  .card{
-    position:relative;
-    aspect-ratio:1/1;
-    border:1px solid var(--line);
-    border-radius:22px;
-    background:var(--card);
-    color:var(--accent);
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:.35rem; cursor:pointer;
-    font-family:var(--sans);
-    transition:transform .45s cubic-bezier(.2,.7,.2,1), opacity .45s ease, border-color .45s ease, background .45s ease;
-    overflow:hidden;
-  }
-  .card::before{ /* halo del clima al iluminarse */
-    content:""; position:absolute; inset:0;
-    background:radial-gradient(90% 70% at 50% 35%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%);
-    opacity:0; transition:opacity .5s ease;
-  }
-  .card .wx{ width:42%; height:42%; position:relative; }
-  .card .name{
-    font-size:.82rem; letter-spacing:.04em; color:var(--muted);
-    transition:color .4s ease;
-  }
-  .card:hover{ border-color:color-mix(in srgb,var(--accent) 45%,var(--line)); }
-  .card:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+  .card{position:relative;aspect-ratio:1/1;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--accent);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;cursor:pointer;font-family:var(--sans);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s ease,border-color .45s ease,background .45s ease;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 35%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%);opacity:0;transition:opacity .5s ease}
+  .card .wx{width:42%;height:42%;position:relative}
+  .card .name{font-size:.82rem;letter-spacing:.04em;color:var(--muted);transition:color .4s ease}
+  .card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-  /* Estado: ya eligió un clima */
-  .stage[data-stage="name"] .card,
-  .stage[data-stage="done"] .card{ pointer-events:none; }
-  .stage[data-stage="name"] .card:not(.is-sel),
-  .stage[data-stage="done"] .card:not(.is-sel){ opacity:.22; transform:scale(.92); }
-  .card.is-sel{ border-color:color-mix(in srgb,var(--accent) 60%,transparent); background:color-mix(in srgb,var(--accent) 9%,var(--card)); }
-  .card.is-sel::before{ opacity:1; }
-  .card.is-sel .name{ color:var(--ink); }
+  .stage[data-stage="name"] .card,.stage[data-stage="done"] .card{pointer-events:none}
+  .stage[data-stage="name"] .card:not(.is-sel),.stage[data-stage="done"] .card:not(.is-sel){opacity:.22;transform:scale(.92)}
+  .card.is-sel{border-color:color-mix(in srgb,var(--accent) 60%,transparent);background:color-mix(in srgb,var(--accent) 9%,var(--card))}
+  .card.is-sel::before{opacity:1}
+  .card.is-sel .name{color:var(--ink)}
 
-  /* Bloque para escribir la palabra */
-  .compose{
-    display:none; flex-direction:column; gap:.85rem;
-    animation:rise .6s cubic-bezier(.2,.7,.2,1) both;
-  }
-  .stage[data-stage="name"] .compose{ display:flex; }
-  .field{ position:relative; }
-  .field input{
-    width:100%;
-    font-family:var(--serif); font-size:1.45rem; font-weight:400;
-    color:var(--ink); text-align:center;
-    background:transparent; border:none;
-    border-bottom:1.5px solid var(--line);
-    padding:.7rem .5rem .65rem;
-    transition:border-color .35s ease;
-  }
-  .field input::placeholder{ color:var(--muted); font-style:italic; opacity:.7; }
-  .field input:focus{ outline:none; border-bottom-color:var(--accent); }
-  .rule{ text-align:center; color:var(--muted); font-size:.82rem; min-height:1.1em; transition:color .3s ease; }
-  .rule.warn{ color:var(--accent); }
+  .home-link{display:none;justify-content:center}
+  .stage[data-stage="choose"] .home-link{display:flex}
 
-  .actions{ display:flex; flex-direction:column; gap:.6rem; align-items:center; }
-  .submit{
-    width:100%;
-    font-family:var(--sans); font-size:1rem; font-weight:600; letter-spacing:.02em;
-    color:var(--night-0); background:var(--accent);
-    border:none; border-radius:999px; padding:.95rem 1rem; cursor:pointer;
-    transition:transform .2s ease, opacity .3s ease, filter .3s ease;
-  }
-  .submit:disabled{ opacity:.3; cursor:not-allowed; }
-  .submit:not(:disabled):active{ transform:scale(.98); }
-  .submit:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
-  .ghost{
-    background:none; border:none; color:var(--muted); cursor:pointer;
-    font-family:var(--sans); font-size:.85rem; padding:.4rem; letter-spacing:.02em;
-  }
-  .ghost:hover{ color:var(--ink); }
-  .ghost:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+  .compose{display:none;flex-direction:column;gap:.85rem;animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+  .stage[data-stage="name"] .compose{display:flex}
+  .field input{width:100%;font-family:var(--serif);font-size:1.45rem;color:var(--ink);text-align:center;background:transparent;border:none;border-bottom:1.5px solid var(--line);padding:.7rem .5rem .65rem;transition:border-color .35s ease}
+  .field input::placeholder{color:var(--muted);font-style:italic;opacity:.7}
+  .field input:focus{outline:none;border-bottom-color:var(--accent)}
+  .rule{text-align:center;color:var(--muted);font-size:.82rem;min-height:1.1em;transition:color .3s ease}
+  .rule.warn{color:var(--accent)}
 
-  /* Pantalla de cierre */
-  .closing{ display:none; flex-direction:column; align-items:center; gap:.2rem; text-align:center; }
-  .stage[data-stage="done"] .ask,
-  .stage[data-stage="done"] .grid,
-  .stage[data-stage="done"] .compose{ display:none; }
-  .stage[data-stage="done"] .closing{ display:flex; animation:rise .7s cubic-bezier(.2,.7,.2,1) both; }
-  .closing .glyph{ width:84px; height:84px; color:var(--accent); margin-bottom:.4rem; }
-  .closing .kicker{ font-size:.72rem; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); }
-  .closing .word{
-    font-family:var(--serif); font-style:italic; font-weight:400;
-    font-size:clamp(2.4rem,12vw,3.6rem); line-height:1.05; margin:.25rem 0 .15rem;
-    word-break:break-word;
-  }
-  .closing .under{ color:var(--muted); font-size:.92rem; }
-  .closing .under b{ color:var(--ink); font-weight:500; }
+  .actions{display:flex;flex-direction:column;gap:.6rem;align-items:center}
+  .btn{width:100%;font-family:var(--sans);font-size:1rem;font-weight:600;letter-spacing:.02em;color:var(--night-0);background:var(--accent);border:none;border-radius:999px;padding:.95rem 1rem;cursor:pointer;transition:transform .2s ease,opacity .3s ease,filter .3s ease}
+  .btn:disabled{opacity:.3;cursor:not-allowed}
+  .btn:not(:disabled):active{transform:scale(.98)}
+  .btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .ghost{background:none;border:none;color:var(--muted);cursor:pointer;font-family:var(--sans);font-size:.85rem;padding:.4rem;letter-spacing:.02em}
+  .ghost:hover{color:var(--ink)}
+  .ghost:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 
-  .log{ margin-top:1.8rem; width:100%; }
-  .log-title{ font-size:.7rem; letter-spacing:.26em; text-transform:uppercase; color:var(--muted); text-align:center; margin-bottom:.8rem; }
-  .log-row{ display:flex; gap:.55rem; justify-content:center; flex-wrap:wrap; }
-  .log-item{ display:flex; flex-direction:column; align-items:center; gap:.3rem; opacity:.85; }
-  .log-item .wx{ width:24px; height:24px; }
-  .log-item small{ color:var(--muted); font-size:.66rem; max-width:7ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .closing .restart{ margin-top:1.9rem; }
+  /* Confirmación personal */
+  .done{display:none;flex-direction:column;align-items:center;gap:.2rem;text-align:center}
+  .stage[data-stage="done"] .ask,.stage[data-stage="done"] .grid,.stage[data-stage="done"] .compose,.stage[data-stage="done"] .home-link{display:none}
+  .stage[data-stage="done"] .done{display:flex;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .done .glyph{width:84px;height:84px;color:var(--accent);margin-bottom:.4rem}
+  .done .kicker{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+  .done .word{font-family:var(--serif);font-style:italic;font-size:clamp(2.4rem,12vw,3.6rem);line-height:1.05;margin:.25rem 0 .15rem;word-break:break-word}
+  .done .under{color:var(--muted);font-size:.92rem}
+  .done .under b{color:var(--ink);font-weight:500}
+  .done .done-actions{margin-top:1.9rem;width:100%;display:flex;flex-direction:column;gap:.7rem;align-items:center}
 
-  @keyframes rise{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+  /* Resultado colectivo */
+  .result{display:none;flex-direction:column;gap:0;text-align:center}
+  .stage[data-stage="result"] .ask,.stage[data-stage="result"] .grid,.stage[data-stage="result"] .compose,.stage[data-stage="result"] .done,.stage[data-stage="result"] .home-link{display:none}
+  .stage[data-stage="result"] .result{display:flex;animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+  .result .dom-glyph{width:76px;height:76px;color:var(--accent);margin:.4rem auto .3rem}
+  .result h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,7.5vw,2.4rem);line-height:1.1}
+  .result h2 em{font-style:italic;color:var(--accent)}
+  .result .dom-sub{color:var(--muted);font-size:.9rem;margin-top:.5rem}
+  .result .state{color:var(--muted);font-size:.95rem;padding:2rem 0;line-height:1.5}
+  .result .state b{color:var(--ink);font-weight:500}
 
-  /* ---- Animación atmosférica de los SVG ---- */
-  .rays{ transform-origin:50% 50%; animation:breathe 4s ease-in-out infinite; }
-  @keyframes breathe{ 0%,100%{ opacity:.55; transform:scale(.94); } 50%{ opacity:1; transform:scale(1.06); } }
-  .drift{ animation:drift 7s ease-in-out infinite; }
-  .drift2{ animation:drift 9s ease-in-out infinite reverse; }
-  @keyframes drift{ 0%,100%{ transform:translateX(-3px); } 50%{ transform:translateX(3px); } }
-  .drop{ animation:fall 1.4s linear infinite; }
-  .drop:nth-child(2){ animation-delay:.45s } .drop:nth-child(3){ animation-delay:.9s } .drop:nth-child(4){ animation-delay:.2s }
-  @keyframes fall{ 0%{ transform:translateY(-6px); opacity:0 } 25%{ opacity:1 } 100%{ transform:translateY(16px); opacity:0 } }
-  .bolt{ animation:flash 3.2s steps(1,end) infinite; }
-  @keyframes flash{ 0%,8%,100%{ opacity:.25 } 3%{ opacity:1 } 5%{ opacity:.4 } 6.5%{ opacity:1 } }
+  .bars{display:flex;flex-direction:column;gap:.85rem;margin-top:1.8rem;text-align:left}
+  .bar-row{display:flex;align-items:center;gap:.7rem;color:var(--accent)}
+  .bar-row .wx{width:26px;height:26px;flex:0 0 auto}
+  .bar-main{flex:1;min-width:0}
+  .bar-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.32rem}
+  .bar-name{font-size:.85rem;color:var(--ink)}
+  .bar-val{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .bar-track{height:7px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+  .bar-fill{height:100%;border-radius:99px;background:var(--accent);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
 
-  .mini .rays,.mini .drift,.mini .drift2,.mini .drop,.mini .bolt{ animation:none; }
+  .words{display:flex;flex-wrap:wrap;gap:.35rem .55rem;justify-content:center;margin-top:1.8rem}
+  .words-title{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:2rem}
+  .chip{font-family:var(--serif);font-style:italic;font-size:1.05rem;line-height:1.2;opacity:.9}
 
-  @media (prefers-reduced-motion: reduce){
-    *{ animation:none !important; transition-duration:.001ms !important; }
-  }
+  .result-actions{margin-top:2.2rem;display:flex;flex-direction:column;gap:.7rem;align-items:center}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .rays{transform-origin:50% 50%;animation:breathe 4s ease-in-out infinite}
+  @keyframes breathe{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+  .drift{animation:drift 7s ease-in-out infinite}
+  .drift2{animation:drift 9s ease-in-out infinite reverse}
+  @keyframes drift{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+  .drop{animation:fall 1.4s linear infinite}
+  .drop:nth-child(2){animation-delay:.45s}.drop:nth-child(3){animation-delay:.9s}.drop:nth-child(4){animation-delay:.2s}
+  @keyframes fall{0%{transform:translateY(-6px);opacity:0}25%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+  .bolt{animation:flash 3.2s steps(1,end) infinite}
+  @keyframes flash{0%,8%,100%{opacity:.25}3%{opacity:1}5%{opacity:.4}6.5%{opacity:1}}
+  .mini .rays,.mini .drift,.mini .drift2,.mini .drop,.mini .bolt{animation:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.001ms!important}}
 </style>
 </head>
 <body>
 <div class="atmosphere" aria-hidden="true"></div>
 
-<main class="stage" data-stage="choose" data-weather="">
+<main class="stage" data-stage="choose">
   <div>
     <p class="eyebrow">Termómetro emocional</p>
     <p class="today" id="today"></p>
@@ -214,30 +147,37 @@
 
   <section class="grid" id="grid" role="group" aria-label="Climas"></section>
 
+  <div class="home-link"><button class="ghost" id="goResult">Ver el clima de hoy →</button></div>
+
   <section class="compose" aria-live="polite">
     <div class="field">
-      <input id="word" type="text" inputmode="text" autocomplete="off" autocapitalize="none"
-             spellcheck="false" maxlength="24" placeholder="escribe una palabra" aria-label="Tu palabra">
+      <input id="word" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24" placeholder="escribe una palabra" aria-label="Tu palabra">
     </div>
     <p class="rule" id="rule">Solo una palabra.</p>
     <div class="actions">
-      <button class="submit" id="submit" disabled>Registrar</button>
+      <button class="btn" id="submit" disabled>Registrar</button>
       <button class="ghost" id="rechoose">Elegir otro clima</button>
     </div>
   </section>
 
-  <section class="closing" aria-live="polite">
-    <span class="glyph" id="closeGlyph" aria-hidden="true"></span>
+  <section class="done" aria-live="polite">
+    <span class="glyph" id="doneGlyph" aria-hidden="true"></span>
     <span class="kicker">Registrado</span>
-    <span class="word" id="closeWord"></span>
-    <span class="under">Llegaste con <b id="closeWeather"></b>.</span>
-
-    <div class="log" id="log" hidden>
-      <p class="log-title">Cómo has llegado antes</p>
-      <div class="log-row" id="logRow"></div>
+    <span class="word" id="doneWord"></span>
+    <span class="under">Llegaste con <b id="doneWeather"></b>.</span>
+    <div class="done-actions">
+      <button class="btn" id="seeResult">Ver el clima de hoy</button>
+      <button class="ghost" id="restart">Registrar de nuevo</button>
     </div>
+  </section>
 
-    <button class="ghost restart" id="restart">Registrar de nuevo</button>
+  <section class="result" aria-live="polite">
+    <p class="eyebrow">Clima de hoy</p>
+    <div id="resultBody"></div>
+    <div class="result-actions">
+      <button class="ghost" id="refresh">Actualizar</button>
+      <button class="ghost" id="backHome">Registrar mi clima</button>
+    </div>
   </section>
 </main>
 
@@ -245,39 +185,20 @@
 (function(){
   "use strict";
 
-  // --- Climas: color de atmósfera + ilustración ---
+  /* ============================================================
+     CONFIGURACIÓN
+     Pega aquí la URL de tu Cloudflare Worker para activar el
+     resultado colectivo entre teléfonos. Si lo dejas vacío, la
+     app funciona solo en este dispositivo.
+     Ej: endpoint: "https://termometro.tu-usuario.workers.dev"
+     ============================================================ */
+  var CONFIG = { endpoint: "https://termometro.andree-myer.workers.dev" };
+
   var SVG = {
-    sol:  '<svg class="wx" viewBox="0 0 100 100" fill="none" aria-hidden="true">'
-        + '<g class="rays" stroke="currentColor" stroke-width="3.6" stroke-linecap="round">'
-        + '<line x1="50" y1="6" x2="50" y2="19"/><line x1="50" y1="81" x2="50" y2="94"/>'
-        + '<line x1="6" y1="50" x2="19" y2="50"/><line x1="81" y1="50" x2="94" y2="50"/>'
-        + '<line x1="19" y1="19" x2="28" y2="28"/><line x1="72" y1="72" x2="81" y2="81"/>'
-        + '<line x1="81" y1="19" x2="72" y2="28"/><line x1="28" y1="72" x2="19" y2="81"/></g>'
-        + '<circle cx="50" cy="50" r="15" fill="currentColor"/></svg>',
-
-    nubes:'<svg class="wx" viewBox="0 0 100 100" fill="none" aria-hidden="true">'
-        + '<g class="drift2" fill="currentColor" opacity="0.45" transform="translate(8,-8) scale(0.8)">'
-        + '<circle cx="40" cy="54" r="13"/><circle cx="58" cy="49" r="17"/><circle cx="70" cy="56" r="11"/>'
-        + '<rect x="33" y="56" width="44" height="15" rx="7.5"/></g>'
-        + '<g class="drift" fill="currentColor">'
-        + '<circle cx="38" cy="58" r="14"/><circle cx="56" cy="52" r="18"/><circle cx="69" cy="60" r="12"/>'
-        + '<rect x="30" y="60" width="47" height="16" rx="8"/></g></svg>',
-
-    lluvia:'<svg class="wx" viewBox="0 0 100 100" fill="none" aria-hidden="true">'
-        + '<g fill="currentColor">'
-        + '<circle cx="38" cy="42" r="13"/><circle cx="56" cy="36" r="17"/><circle cx="68" cy="44" r="11"/>'
-        + '<rect x="31" y="44" width="44" height="15" rx="7.5"/></g>'
-        + '<g stroke="currentColor" stroke-width="3.4" stroke-linecap="round">'
-        + '<line class="drop" x1="40" y1="66" x2="40" y2="74"/>'
-        + '<line class="drop" x1="53" y1="66" x2="53" y2="74"/>'
-        + '<line class="drop" x1="66" y1="66" x2="66" y2="74"/>'
-        + '<line class="drop" x1="46" y1="78" x2="46" y2="86"/></g></svg>',
-
-    tormenta:'<svg class="wx" viewBox="0 0 100 100" fill="none" aria-hidden="true">'
-        + '<g fill="currentColor">'
-        + '<circle cx="37" cy="40" r="13"/><circle cx="55" cy="34" r="17"/><circle cx="68" cy="42" r="11"/>'
-        + '<rect x="30" y="42" width="45" height="15" rx="7.5"/></g>'
-        + '<polygon class="bolt" points="54,55 43,76 52,76 47,93 66,67 56,67 61,55" fill="var(--glow)"/></svg>'
+    sol:'<svg class="wx" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g class="rays" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><line x1="50" y1="6" x2="50" y2="19"/><line x1="50" y1="81" x2="50" y2="94"/><line x1="6" y1="50" x2="19" y2="50"/><line x1="81" y1="50" x2="94" y2="50"/><line x1="19" y1="19" x2="28" y2="28"/><line x1="72" y1="72" x2="81" y2="81"/><line x1="81" y1="19" x2="72" y2="28"/><line x1="28" y1="72" x2="19" y2="81"/></g><circle cx="50" cy="50" r="15" fill="currentColor"/></svg>',
+    nubes:'<svg class="wx" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g class="drift2" fill="currentColor" opacity="0.45" transform="translate(8,-8) scale(0.8)"><circle cx="40" cy="54" r="13"/><circle cx="58" cy="49" r="17"/><circle cx="70" cy="56" r="11"/><rect x="33" y="56" width="44" height="15" rx="7.5"/></g><g class="drift" fill="currentColor"><circle cx="38" cy="58" r="14"/><circle cx="56" cy="52" r="18"/><circle cx="69" cy="60" r="12"/><rect x="30" y="60" width="47" height="16" rx="8"/></g></svg>',
+    lluvia:'<svg class="wx" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g fill="currentColor"><circle cx="38" cy="42" r="13"/><circle cx="56" cy="36" r="17"/><circle cx="68" cy="44" r="11"/><rect x="31" y="44" width="44" height="15" rx="7.5"/></g><g stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><line class="drop" x1="40" y1="66" x2="40" y2="74"/><line class="drop" x1="53" y1="66" x2="53" y2="74"/><line class="drop" x1="66" y1="66" x2="66" y2="74"/><line class="drop" x1="46" y1="78" x2="46" y2="86"/></g></svg>',
+    tormenta:'<svg class="wx" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g fill="currentColor"><circle cx="37" cy="40" r="13"/><circle cx="55" cy="34" r="17"/><circle cx="68" cy="42" r="11"/><rect x="30" y="42" width="45" height="15" rx="7.5"/></g><polygon class="bolt" points="54,55 43,76 52,76 47,93 66,67 56,67 61,55" fill="var(--glow)"/></svg>'
   };
 
   var WEATHERS = [
@@ -286,143 +207,163 @@
     { id:"lluvia",   name:"Lluvia",   accent:"#5FA8D8", glow:"#AEDBF2", sky:"radial-gradient(120% 95% at 50% -8%, #163349 0%, #0f1e2c 46%, var(--night-0) 80%)" },
     { id:"tormenta", name:"Tormenta", accent:"#9A86E0", glow:"#FFE9A8", sky:"radial-gradient(120% 95% at 50% -8%, #2c2350 0%, #181231 46%, var(--night-0) 80%)" }
   ];
-  var byId = {};
-  WEATHERS.forEach(function(w){ byId[w.id] = w; });
+  var byId = {}; WEATHERS.forEach(function(w){ byId[w.id]=w; });
+  // Para "predomina la nubes" -> texto natural
+  var domText = { sol:"el sol", nubes:"las nubes", lluvia:"la lluvia", tormenta:"la tormenta" };
 
-  var stage   = document.querySelector(".stage");
-  var grid    = document.getElementById("grid");
-  var input   = document.getElementById("word");
-  var rule    = document.getElementById("rule");
-  var submit  = document.getElementById("submit");
-  var atmos   = document.querySelector(".atmosphere");
+  var stage = document.querySelector(".stage");
+  var grid  = document.getElementById("grid");
+  var input = document.getElementById("word");
+  var rule  = document.getElementById("rule");
+  var submit= document.getElementById("submit");
+  var atmos = document.querySelector(".atmosphere");
   var selected = null;
 
-  // Fecha de hoy en español
   try{
-    var f = new Intl.DateTimeFormat("es", { weekday:"long", day:"numeric", month:"long" });
+    var f = new Intl.DateTimeFormat("es",{weekday:"long",day:"numeric",month:"long"});
     var t = f.format(new Date());
-    document.getElementById("today").textContent = t.charAt(0).toUpperCase() + t.slice(1);
+    document.getElementById("today").textContent = t.charAt(0).toUpperCase()+t.slice(1);
   }catch(e){}
 
-  // Construir las tarjetas
+  function todayKey(){
+    var d=new Date(), p=function(n){return (n<10?"0":"")+n;};
+    return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+  }
+
   WEATHERS.forEach(function(w){
-    var b = document.createElement("button");
-    b.className = "card";
-    b.type = "button";
-    b.dataset.w = w.id;
-    b.style.setProperty("--accent", w.accent);
-    b.style.setProperty("--glow", w.glow);
-    b.setAttribute("aria-label", w.name);
-    b.innerHTML = SVG[w.id] + '<span class="name">' + w.name + '</span>';
-    b.addEventListener("click", function(){ choose(w.id); });
+    var b=document.createElement("button");
+    b.className="card"; b.type="button"; b.dataset.w=w.id;
+    b.style.setProperty("--accent",w.accent); b.style.setProperty("--glow",w.glow);
+    b.setAttribute("aria-label",w.name);
+    b.innerHTML=SVG[w.id]+'<span class="name">'+w.name+'</span>';
+    b.addEventListener("click",function(){ choose(w.id); });
     grid.appendChild(b);
   });
 
+  function setAccent(w){
+    stage.style.setProperty("--accent",w.accent);
+    stage.style.setProperty("--glow",w.glow);
+    atmos.style.background=w.sky;
+  }
+
   function choose(id){
-    selected = id;
-    var w = byId[id];
-    stage.dataset.stage = "name";
-    stage.dataset.weather = id;
-    stage.style.setProperty("--accent", w.accent);
-    stage.style.setProperty("--glow", w.glow);
-    atmos.style.background = w.sky;
-    Array.prototype.forEach.call(grid.children, function(c){
-      c.classList.toggle("is-sel", c.dataset.w === id);
-    });
-    input.value = "";
-    setRule("Solo una palabra.", false);
-    submit.disabled = true;
-    setTimeout(function(){ input.focus(); }, 380);
+    selected=id; var w=byId[id];
+    stage.dataset.stage="name"; setAccent(w);
+    Array.prototype.forEach.call(grid.children,function(c){ c.classList.toggle("is-sel",c.dataset.w===id); });
+    input.value=""; setRule("Solo una palabra.",false); submit.disabled=true;
+    setTimeout(function(){ input.focus(); },380);
   }
+  function setRule(msg,warn){ rule.textContent=msg; rule.classList.toggle("warn",!!warn); }
 
-  function setRule(msg, warn){
-    rule.textContent = msg;
-    rule.classList.toggle("warn", !!warn);
+  input.addEventListener("input",function(){
+    var v=input.value;
+    if(/\s/.test(v)){ input.value=v.split(/\s+/)[0]; setRule("Una palabra. Sin justificación.",true); }
+    else { setRule("Solo una palabra.",false); }
+    submit.disabled=input.value.trim().length===0;
+  });
+  input.addEventListener("keydown",function(e){ if(e.key==="Enter" && !submit.disabled){ register(); } });
+
+  document.getElementById("rechoose").addEventListener("click",function(){ goChoose(); });
+  document.getElementById("restart").addEventListener("click",function(){ goChoose(); });
+  document.getElementById("backHome").addEventListener("click",function(){ goChoose(); });
+  document.getElementById("goResult").addEventListener("click",function(){ showResult(); });
+  document.getElementById("seeResult").addEventListener("click",function(){ showResult(); });
+  document.getElementById("refresh").addEventListener("click",function(){ showResult(); });
+  submit.addEventListener("click",register);
+
+  function goChoose(){
+    stage.dataset.stage="choose"; atmos.style.background="";
+    stage.style.removeProperty("--accent"); stage.style.removeProperty("--glow");
+    Array.prototype.forEach.call(grid.children,function(c){ c.classList.remove("is-sel"); });
+    selected=null; input.value=""; submit.disabled=true;
   }
-
-  // Forzar una sola palabra
-  input.addEventListener("input", function(){
-    var v = input.value;
-    if(/\s/.test(v)){
-      input.value = v.split(/\s+/)[0];
-      setRule("Una palabra. Sin justificación.", true);
-    } else {
-      setRule("Solo una palabra.", false);
-    }
-    submit.disabled = input.value.trim().length === 0;
-  });
-  input.addEventListener("keydown", function(e){
-    if(e.key === "Enter" && !submit.disabled){ register(); }
-  });
-
-  document.getElementById("rechoose").addEventListener("click", function(){
-    stage.dataset.stage = "choose";
-    stage.dataset.weather = "";
-    atmos.style.background = "";
-    Array.prototype.forEach.call(grid.children, function(c){ c.classList.remove("is-sel"); });
-    selected = null;
-  });
-
-  submit.addEventListener("click", register);
 
   function register(){
-    var word = input.value.trim();
+    var word=input.value.trim();
     if(!word || !selected) return;
-    var w = byId[selected];
-
-    document.getElementById("closeGlyph").innerHTML = SVG[selected];
-    document.getElementById("closeWord").textContent = word;
-    document.getElementById("closeWeather").textContent = w.name.toLowerCase();
-
-    saveEntry({ w:selected, word:word, ts:Date.now() });
-    renderLog();
-
-    stage.dataset.stage = "done";
-    window.scrollTo({ top:0, behavior:"smooth" });
+    var w=byId[selected];
+    document.getElementById("doneGlyph").innerHTML=SVG[selected];
+    document.getElementById("doneWord").textContent=word;
+    document.getElementById("doneWeather").textContent=w.name.toLowerCase();
+    sendVote(selected,word);            // envía al cerebro compartido (si está configurado)
+    stage.dataset.stage="done";
+    window.scrollTo({top:0,behavior:"smooth"});
   }
 
-  document.getElementById("restart").addEventListener("click", function(){
-    stage.dataset.stage = "choose";
-    stage.dataset.weather = "";
-    atmos.style.background = "";
-    Array.prototype.forEach.call(grid.children, function(c){ c.classList.remove("is-sel"); });
-    selected = null;
-    input.value = "";
-    submit.disabled = true;
-  });
-
-  // --- Registro local (funciona en el teléfono, no requiere servidor) ---
-  var KEY = "termometro-emocional";
-  function loadEntries(){
-    try{ return JSON.parse(localStorage.getItem(KEY)) || []; }
-    catch(e){ return []; }
-  }
-  function saveEntry(entry){
+  function sendVote(clima,palabra){
+    if(!CONFIG.endpoint) return; // sin backend: nada que enviar
     try{
-      var list = loadEntries();
-      list.push(entry);
-      localStorage.setItem(KEY, JSON.stringify(list.slice(-30)));
-    }catch(e){ /* sin persistencia: la app sigue funcionando */ }
+      fetch(CONFIG.endpoint,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({clima:clima,palabra:palabra,dia:todayKey()})
+      }).catch(function(){});
+    }catch(e){}
   }
-  function renderLog(){
-    var list = loadEntries();
-    var prev = list.slice(0, -1).slice(-7); // anteriores, sin contar el de ahora
-    var box = document.getElementById("log");
-    var row = document.getElementById("logRow");
-    if(prev.length === 0){ box.hidden = true; return; }
-    box.hidden = false;
-    row.innerHTML = "";
-    var fmt;
-    try{ fmt = new Intl.DateTimeFormat("es", { day:"numeric", month:"short" }); }catch(e){}
-    prev.reverse().forEach(function(it){
-      var w = byId[it.w]; if(!w) return;
-      var d = document.createElement("div");
-      d.className = "log-item mini";
-      d.style.color = w.accent;
-      d.style.setProperty("--glow", w.glow);
-      var label = (fmt ? fmt.format(new Date(it.ts)) : "");
-      d.innerHTML = SVG[it.w] + '<small title="' + it.word + ' \u00b7 ' + label + '">' + it.word + '</small>';
-      row.appendChild(d);
+
+  // ---------- Resultado colectivo ----------
+  var body = document.getElementById("resultBody");
+
+  function showResult(){
+    stage.dataset.stage="result";
+    window.scrollTo({top:0,behavior:"smooth"});
+    if(!CONFIG.endpoint){
+      body.innerHTML='<p class="state">El resultado colectivo se activa cuando conectes el "cerebro" compartido (el Worker). Por ahora, cada respuesta se queda en su propio teléfono.</p>';
+      return;
+    }
+    body.innerHTML='<p class="state">Leyendo el clima de hoy…</p>';
+    fetch(CONFIG.endpoint+"?dia="+todayKey(),{cache:"no-store"})
+      .then(function(r){ return r.json(); })
+      .then(renderResult)
+      .catch(function(){
+        body.innerHTML='<p class="state">No se pudo conectar con el cerebro compartido. Revisa la conexión e inténtalo otra vez.</p>';
+      });
+  }
+
+  function renderResult(data){
+    var counts=(data && data.counts)||{};
+    var total=(data && data.total)||0;
+    if(!total){
+      atmos.style.background="";
+      body.innerHTML='<p class="state">Aún nadie ha nombrado su clima hoy.<br><b>Sé la primera persona.</b></p>';
+      return;
+    }
+    // clima dominante (desempate por orden definido)
+    var dom=WEATHERS[0].id, max=-1;
+    WEATHERS.forEach(function(w){ var c=counts[w.id]||0; if(c>max){ max=c; dom=w.id; } });
+    var dw=byId[dom]; setAccent(dw);
+
+    var html='';
+    html+='<span class="dom-glyph" style="color:'+dw.accent+'">'+SVG[dom]+'</span>';
+    html+='<h2>Hoy predomina <em>'+domText[dom]+'</em></h2>';
+    html+='<p class="dom-sub">'+total+(total===1?' persona ha':' personas han')+' nombrado su clima.</p>';
+
+    html+='<div class="bars">';
+    WEATHERS.forEach(function(w){
+      var c=counts[w.id]||0, pct=Math.round((c/total)*100);
+      html+='<div class="bar-row" style="--accent:'+w.accent+';--glow:'+w.glow+'">'
+          + '<span style="color:'+w.accent+'">'+SVG[w.id]+'</span>'
+          + '<div class="bar-main"><div class="bar-head"><span class="bar-name">'+w.name+'</span>'
+          + '<span class="bar-val">'+pct+'% · '+c+'</span></div>'
+          + '<div class="bar-track"><div class="bar-fill" data-pct="'+pct+'" style="background:'+w.accent+'"></div></div></div></div>';
+    });
+    html+='</div>';
+
+    var words=(data && data.words)||[];
+    if(words.length){
+      html+='<p class="words-title">Las palabras de hoy</p><div class="words">';
+      words.slice().reverse().forEach(function(it){
+        var w=byId[it.clima]; if(!w) return;
+        var safe=String(it.w).replace(/[<>&]/g,"");
+        html+='<span class="chip" style="color:'+w.accent+'">'+safe+'</span>';
+      });
+      html+='</div>';
+    }
+    body.innerHTML=html;
+    // anima las barras tras pintar
+    requestAnimationFrame(function(){
+      var fills=body.querySelectorAll(".bar-fill");
+      Array.prototype.forEach.call(fills,function(el){ el.style.width=el.getAttribute("data-pct")+"%"; });
     });
   }
 })();
